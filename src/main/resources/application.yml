@@ -8,18 +8,17 @@ spring:
   flyway:
     enabled: true
     baselineVersion: 1
-    locations:
-      classpath: db/migration
+    locations: classpath:db/migration
     sqlMigrationSuffixes: .sql
     baselineOnMigrate: true
     sqlMigrationPrefix: V
     schemas: public
 
   datasource:
-    url: jdbc:postgresql://lallah.db.elephantsql.com:5432/pdmbdgst?socketTimeout=3
-    username: pdmbdgst
-    password: QlxIsSgMS57-IYHxJ6O8Pzg0YCpWnQYp
+    url: jdbc:postgresql://localhost:5432/proyecto_tercer_semestre
+    username: postgres
+    password: ${DB_PASSWORD:hola123}
     driverClassName: org.postgresql.Driver
 
-
-
+  jpa:
+    open-in-view: false

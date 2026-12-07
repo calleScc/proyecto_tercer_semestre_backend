@@ -5,7 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 
 @Repository
-interface UsersRepository:JpaRepository <Users,Long> {
-    fun findById(id:Long?):Users?
-    fun findByIdSkill(idSkills:Long?): List<Users>
+interface UsersRepository : JpaRepository<Users, Int> {
+    fun findByIdProject(idProject: Int): List<Users>
+    fun existsByIdProject(idProject: Int): Boolean
+    fun findByEmail(email: String): Users?
 }

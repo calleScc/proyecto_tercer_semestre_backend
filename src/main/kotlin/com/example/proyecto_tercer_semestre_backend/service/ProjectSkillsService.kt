@@ -9,7 +9,6 @@ import com.example.proyecto_tercer_semestre_backend.repository.UsersRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
-
 @Service
 class ProjectSkillsService {
     @Autowired
@@ -21,12 +20,10 @@ class ProjectSkillsService {
     @Autowired
     lateinit var usersRepository: UsersRepository
 
-
     fun getAllProjectsWithSkill(): List<ProjectDTO> {
-        val projects = projectRepository.findAll()
-        return projects.map { project ->
-           val skills = skillsRepository.findByIdProject(project.id)
-           ProjectDTO(
+        return projectRepository.findAll().map { project ->
+            val projectId = project.id!!
+            ProjectDTO(
                 id = project.id,
                 title = project.title,
                 estimate = project.estimate,
@@ -34,29 +31,24 @@ class ProjectSkillsService {
                 estimatedTime = project.estimatedTime,
                 workLevel = project.workLevel,
                 typeWork = project.typeWork,
-                skills = skills.map { skill ->
-                    val users = usersRepository.findByIdSkill(skill.id)
+                skills = skillsRepository.findByIdProject(projectId).map { skill ->
                     SkillDTO(
-                        id= skill.id,
+                        id = skill.id,
                         idProject = skill.idProject,
                         description = skill.description,
-                        users = users.map{ user ->
-                            UsersDTO(
-                                id= user.id,
-                                fullname = user.fullname,
-                                email = user.email,
-                                contact = user.contact,
-                                states = user.states,
-                                idSkill = user.idSkill,
-                            )
-
-                        }
                     )
-
-                } ,
-
+                },
+                users = usersRepository.findByIdProject(projectId).map { user ->
+                    UsersDTO(
+                        id = user.id,
+                        fullname = user.fullname,
+                        email = user.email,
+                        contact = user.contact,
+                        status = user.status,
+                        idProject = user.idProject,
+                    )
+                },
             )
         }
     }
 }
-

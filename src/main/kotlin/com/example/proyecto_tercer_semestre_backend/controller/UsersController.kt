@@ -13,23 +13,29 @@ import org.springframework.web.bind.annotation.*
 class UsersController {
     @Autowired
     lateinit var usersService: UsersService
+
     @GetMapping
-    fun list():List<Users>{
-        return usersService.list()
-    }
+    fun list(): List<Users> = usersService.list()
+
+    @GetMapping("/{id}")
+    fun getById(@PathVariable id: Int): ResponseEntity<Users> =
+        ResponseEntity(usersService.getById(id), HttpStatus.OK)
 
     @PostMapping
-    fun save(@RequestBody users: Users): Users?{
-        return usersService.save(users)
-    }
+    fun save(@RequestBody users: Users): ResponseEntity<Users> =
+        ResponseEntity(usersService.save(users), HttpStatus.CREATED)
 
     @PutMapping
-    fun  update (@RequestBody users: Users): ResponseEntity<Users> {
-        return ResponseEntity(usersService.update(users), HttpStatus.OK)
-    }
+    fun update(@RequestBody users: Users): ResponseEntity<Users> =
+        ResponseEntity(usersService.update(users), HttpStatus.OK)
 
     @PatchMapping
-    fun updateData (@RequestBody users: Users): ResponseEntity<Users> {
-        return ResponseEntity(usersService.updateData(users),HttpStatus.OK)
+    fun updateData(@RequestBody users: Users): ResponseEntity<Users> =
+        ResponseEntity(usersService.updateData(users), HttpStatus.OK)
+
+    @DeleteMapping("/{id}")
+    fun delete(@PathVariable id: Int): ResponseEntity<Void> {
+        usersService.delete(id)
+        return ResponseEntity(HttpStatus.NO_CONTENT)
     }
 }

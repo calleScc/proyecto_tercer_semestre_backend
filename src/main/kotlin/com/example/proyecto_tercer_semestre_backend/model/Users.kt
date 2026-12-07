@@ -1,11 +1,7 @@
 package com.example.proyecto_tercer_semestre_backend.model
 
-import jakarta.persistence.Column
-import jakarta.persistence.Entity
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
-import jakarta.persistence.Table
+import jakarta.persistence.*
+import java.time.LocalDateTime
 
 @Entity
 @Table(name = "users")
@@ -13,11 +9,13 @@ class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(updatable = false)
-    var id:Long?= null
-    var fullname:String?= null
-    var email:String?= null
-    var contact: String?= null
-    var states:String?= null
-    @Column(name = "id_skill")
-    var idSkill:Int?= null
+    var id: Int? = null
+    @Column(name = "id_project")
+    var idProject: Int? = null
+    var fullname: String? = null
+    var email: String? = null
+    var contact: String? = null
+    var status: String? = "ACTIVE"
+    @Column(name = "created_at", insertable = false, updatable = false)
+    var createdAt: LocalDateTime? = null
 }

@@ -1,0 +1,27 @@
+-- TABLA PROJECTS
+ALTER TABLE projects
+    ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+-- TABLA SKILLS
+ALTER TABLE skills DROP CONSTRAINT IF EXISTS skills_id_project_fkey;
+ALTER TABLE skills ALTER COLUMN description SET NOT NULL;
+ALTER TABLE skills
+    ADD CONSTRAINT fk_skill_project
+        FOREIGN KEY (id_project)
+            REFERENCES projects(id)
+            ON DELETE CASCADE;
+
+-- TABLA USERS (ahora pertenece a un proyecto, no a una skill)
+ALTER TABLE users DROP COLUMN IF EXISTS id_skill;
+ALTER TABLE users DROP COLUMN IF EXISTS states;
+ALTER TABLE users ADD COLUMN id_project INT NOT NULL;
+ALTER TABLE users ADD COLUMN status VARCHAR(30) DEFAULT 'ACTIVE';
+ALTER TABLE users ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE users ALTER COLUMN fullname TYPE VARCHAR(100);
+ALTER TABLE users ALTER COLUMN fullname SET NOT NULL;
+ALTER TABLE users ALTER COLUMN email SET NOT NULL;
+ALTER TABLE users ADD CONSTRAINT uq_users_email UNIQUE (email);
+ALTER TABLE users
+    ADD CONSTRAINT fk_user_project
+        FOREIGN KEY (id_project)
+            REFERENCES projects(id);
